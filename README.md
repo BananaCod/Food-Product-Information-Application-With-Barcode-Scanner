@@ -157,37 +157,45 @@ Analiza 314 229 produktów z 17 krajów. Opisuje proste zasady kontroli jakości
 
 ## 4. Wymagania
 
+Priorytety wymagań:
+
+| Priorytet | Znaczenie |
+|---|---|
+| **Must** | musi być – bez tego projekt nie spełnia założeń |
+| **Should** | powinno być – ważne, ale projekt zadziała bez tego |
+| **Could** | może być – dodatek, jeśli starczy czasu |
+
 ### 4.1 Wymagania funkcjonalne
 
-| ID | Wymaganie |
-|---|---|
-| WF-1 | Użytkownik może zeskanować kod kreskowy produktu aparatem telefonu. |
-| WF-2 | Użytkownik może wpisać kod kreskowy ręcznie (gdy skanowanie nie działa). |
-| WF-3 | Aplikacja wysyła zapytanie do serwera i sprawdza, czy produkt jest w bazie. |
-| WF-4 | Jeśli produkt istnieje, aplikacja pokazuje: nazwę, markę, kalorie, białko, tłuszcze, węglowodany, cukry i sól (na 100 g). |
-| WF-5 | Jeśli produktu nie ma, aplikacja wyświetla komunikat i proponuje dodanie produktu. |
-| WF-6 | Użytkownik może wypełnić formularz z danymi nowego produktu i wysłać go na serwer. |
-| WF-7 | Serwer zapisuje nowy produkt w bazie danych. |
-| WF-8 | Serwer nie pozwala dodać drugiego produktu z tym samym kodem kreskowym. |
-| WF-9 | Serwer udostępnia listę wszystkich produktów. |
-| WF-10 | (opcjonalnie) Użytkownik może poprawić dane istniejącego produktu. |
+| Nr | Wymaganie | Priorytet |
+|---|---|---|
+| 1 | Użytkownik może zeskanować kod kreskowy produktu aparatem telefonu. | Must |
+| 2 | Aplikacja wysyła zapytanie do serwera i sprawdza, czy produkt jest w bazie. | Must |
+| 3 | Jeśli produkt istnieje, aplikacja pokazuje: nazwę, markę, kalorie, białko, tłuszcze, węglowodany, cukry i sól (na 100 g). | Must |
+| 4 | Jeśli produktu nie ma, aplikacja wyświetla komunikat i proponuje dodanie produktu. | Must |
+| 5 | Użytkownik może wypełnić formularz z danymi nowego produktu i wysłać go na serwer. | Must |
+| 6 | Serwer zapisuje nowy produkt w bazie danych. | Must |
+| 7 | Użytkownik może wpisać kod kreskowy ręcznie (gdy skanowanie nie działa). | Should |
+| 8 | Serwer nie pozwala dodać drugiego produktu z tym samym kodem kreskowym. | Should |
+| 9 | Serwer udostępnia listę wszystkich produktów. | Should |
+| 10 | Użytkownik może poprawić dane istniejącego produktu. | Could |
 
 ### 4.2 Wymagania pozafunkcjonalne
 
-| ID | Wymaganie |
-|---|---|
-| WN-1 | Aplikacja kliencka napisana w Javie w Android Studio (Android 8.0 / API 26 lub nowszy). |
-| WN-2 | Serwer napisany w Javie (Spring Boot). |
-| WN-3 | Komunikacja przez REST API, dane w formacie JSON. |
-| WN-4 | Serwer ma co najmniej 3 endpointy REST. |
-| WN-5 | Serwer obsługuje wielu klientów jednocześnie. |
-| WN-6 | Dane są przechowywane w bazie danych (nie znikają po restarcie serwera – w wersji docelowej). |
-| WN-7 | Walidacja danych: kod kreskowy tylko z cyfr (8 lub 13 znaków – EAN-8 / EAN-13), wartości odżywcze nie mogą być ujemne, nazwa jest wymagana. |
-| WN-8 | Odpowiedź serwera na zapytanie w sieci lokalnej w czasie poniżej 1 s. |
-| WN-9 | Prosty i czytelny interfejs, aplikacja w języku polskim. |
-| WN-10 | Aplikacja pokazuje czytelny komunikat, gdy nie ma połączenia z serwerem. |
-| WN-11 | Serwer zwraca poprawne kody HTTP (`200`, `201`, `400`, `404`, `409`). |
-| WN-12 | Kod przechowywany w repozytorium Git (GitHub), z instrukcją uruchomienia w README. |
+| Nr | Wymaganie | Priorytet |
+|---|---|---|
+| 1 | Aplikacja kliencka napisana w Javie w Android Studio (Android 8.0 / API 26 lub nowszy). | Must |
+| 2 | Serwer napisany w Javie (Spring Boot). | Must |
+| 3 | Komunikacja przez REST API, dane w formacie JSON. | Must |
+| 4 | Serwer ma co najmniej 3 endpointy REST. | Must |
+| 5 | Serwer obsługuje wielu klientów jednocześnie. | Must |
+| 6 | Dane są przechowywane w bazie danych (nie znikają po restarcie serwera – w wersji docelowej). | Must |
+| 7 | Walidacja danych: kod kreskowy tylko z cyfr (8 lub 13 znaków – EAN-8 / EAN-13), wartości odżywcze nie mogą być ujemne, nazwa jest wymagana. | Should |
+| 8 | Odpowiedź serwera na zapytanie w sieci lokalnej w czasie poniżej 1 s. | Should |
+| 9 | Prosty i czytelny interfejs, aplikacja w języku polskim. | Should |
+| 10 | Aplikacja pokazuje czytelny komunikat, gdy nie ma połączenia z serwerem. | Should |
+| 11 | Serwer zwraca poprawne kody HTTP (`200`, `201`, `400`, `404`, `409`). | Should |
+| 12 | Kod przechowywany w repozytorium Git (GitHub), z instrukcją uruchomienia w README. | Could |
 
 ---
 
@@ -197,12 +205,12 @@ Analiza 314 229 produktów z 17 krajów. Opisuje proste zasady kontroli jakości
 
 | Etap | Termin | Zadania |
 |---|---|---|
-| 1. Analiza i dokumentacja | 12.10 – 20.10.2026 | Temat, cel, przegląd literatury, wymagania, harmonogram |
+| 1. Analiza i dokumentacja | 12.10 – 20.10.2026 | Temat, cel, przegląd literatury, wymagania, harmonogram (ten dokument) |
 | 2. Projekt systemu | 21.10 – 27.10.2026 | Schemat bazy danych, lista endpointów, format JSON, makiety ekranów |
 | 3. Serwer – podstawy | 28.10 – 08.11.2026 | Projekt Spring Boot, encja `Product`, połączenie z bazą, endpointy GET i POST |
-| 4. Aplikacja – podstawy | 28.10 – 12.11.2026 | Ekrany aplikacji, skanowanie kodu, połączenie z serwerem |
+| 4. Aplikacja – podstawy | 28.10 – 12.11.2026 | Ekrany aplikacji, skanowanie kodu (ZXing), połączenie z serwerem (Retrofit) |
 | 5. Integracja | 13.11 – 19.11.2026 | Pełny scenariusz: skan → wynik / dodanie produktu, obsługa błędów |
-| 6. Testy | 20.11 – 25.11.2026 | Testy endpointów, test wielu klientów, testy na telefonie |
+| 6. Testy | 20.11 – 25.11.2026 | Testy endpointów (Postman), test wielu klientów, testy na telefonie |
 | 7. Poprawki i przygotowanie prezentacji | 26.11 – 30.11.2026 | Poprawki, dokumentacja końcowa, slajdy, próba prezentacji |
 | **Prezentacja końcowa** | **01.12.2026 (wtorek)** | Pokaz działającej aplikacji i serwera |
 
