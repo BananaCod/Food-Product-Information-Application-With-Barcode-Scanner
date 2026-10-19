@@ -4,6 +4,7 @@ Aplikacja mobilna – informacje o produktach spożywczych na podstawie kodu kre
 
 ## Informacje formalne
 
+|---||---|
 | **Autorzy** | Jan Banaszyński, Mateusz Grzelak |
 | **Przedmiot** | Przetwarzanie rozproszone w zastosowaniach medycznych, 4 rok |
 | **Prowadząca** | mgr inż. Antoni Górecki |
