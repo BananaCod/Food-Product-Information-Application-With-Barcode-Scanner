@@ -4,12 +4,15 @@ Aplikacja mobilna – informacje o produktach spożywczych na podstawie kodu kre
 
 ## Informacje formalne
 
-|---||---|
-| **Autorzy** | Jan Banaszyński, Mateusz Grzelak |
-| **Przedmiot** | Przetwarzanie rozproszone w zastosowaniach medycznych, 4 rok |
-| **Prowadząca** | mgr inż. Antoni Górecki |
-| **Uczelnia** | Politechnika Gdańska, Wydział ETI, Katedra Inżynierii Biomedycznej (KIB) |
+- **Autorzy:** Jan Banaszyński, Mateusz Grzelak
+- **Przedmiot:** Przetwarzanie rozproszone w zastosowaniach medycznych, 4 rok
+- **Prowadząca:** mgr. inż. Antoni Górecki
+- **Uczelnia:** Politechnika Gdańska, Wydział ETI, Katedra Inżynierii Biomedycznej (KIB)
 
+<p align="center">
+  <img src="pg_logo_kolor_podstawowa_2.jpg" alt="Logo Politechniki Gdańskiej" height="80">
+  <img src="Logo_KIB.png" alt="Logo KIB" height="80">
+</p>
 ---
 
 ## 1. Temat
