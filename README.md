@@ -13,7 +13,6 @@ Aplikacja mobilna – informacje o produktach spożywczych na podstawie kodu kre
   <img src="pg_logo_kolor_podstawowa_2.jpg" alt="Logo Politechniki Gdańskiej" height="80">
   <img src="Logo_KIB.png" alt="Logo KIB" height="80">
 </p>
----
 
 ## 1. Temat
 
