@@ -1,0 +1,199 @@
+{
+  "info": {
+    "name": "FoodScanner API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lista produktów",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Produkt istniejący (Nutella)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/8000500179864",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "8000500179864"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Produkt nieistniejący → 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/1234567890123",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "1234567890123"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dodaj produkt → 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"barcode\": \"5901234123457\",\n  \"name\": \"Jogurt naturalny\",\n  \"brand\": \"Testowa\",\n  \"kcal\": 61,\n  \"protein\": 4.3,\n  \"fat\": 3.0,\n  \"carbohydrates\": 4.6,\n  \"sugars\": 4.6,\n  \"salt\": 0.1\n}"
+        }
+      }
+    },
+    {
+      "name": "Dodaj ten sam produkt → 409",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"barcode\": \"5901234123457\",\n  \"name\": \"Jogurt naturalny\",\n  \"kcal\": 61,\n  \"protein\": 4.3,\n  \"fat\": 3.0,\n  \"carbohydrates\": 4.6\n}"
+        }
+      }
+    },
+    {
+      "name": "Złe dane → 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"barcode\": \"abc\",\n  \"name\": \"\",\n  \"kcal\": -5,\n  \"protein\": 1,\n  \"fat\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Popraw produkt → 200",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/5901234123457",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "5901234123457"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jogurt naturalny 2%\",\n  \"brand\": \"Testowa\",\n  \"kcal\": 65,\n  \"protein\": 4.5,\n  \"fat\": 2.0,\n  \"carbohydrates\": 5.0,\n  \"sugars\": 5.0,\n  \"salt\": 0.1\n}"
+        }
+      }
+    },
+    {
+      "name": "Popraw nieistniejący → 404",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/1234567890123",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "1234567890123"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"X\",\n  \"kcal\": 1,\n  \"protein\": 1,\n  \"fat\": 1,\n  \"carbohydrates\": 1\n}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
