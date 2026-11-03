@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formularz dodawania produktu -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Wartości podaj na 100 g produktu."
+            android:textColor="@color/gray" />
+
+        <EditText
+            android:id="@+id/editBarcode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Kod kreskowy"
+            android:inputType="number" android:maxLength="13" />
+
+        <EditText
+            android:id="@+id/editName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nazwa"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editBrand"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Marka"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editKcal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Kalorie (kcal)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/editProtein"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Białko (g)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/editFat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tłuszcz (g)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/editCarbohydrates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Węglowodany (g)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/editSugars"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cukry (g)"
+            android:inputType="numberDecimal" />
+
+        <EditText
+            android:id="@+id/editSalt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Sól (g)"
+            android:inputType="numberDecimal" />
+
+        <Button
+            android:id="@+id/buttonSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Zapisz" />
+    </LinearLayout>
+</ScrollView>
