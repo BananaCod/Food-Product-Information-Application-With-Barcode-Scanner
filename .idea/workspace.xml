@@ -5,58 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5b19d22c-8173-4236-a999-ec482bad8f0c" name="Changes" comment="Coś tam zrobiłem2">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Food-Product-Information-Application-With-Barcode-Scanner.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/fooddb.trace.db" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/build.gradle.kts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/AndroidManifest.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/java/pl/pg/foodscanner/AddProductActivity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/java/pl/pg/foodscanner/ApiClient.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/java/pl/pg/foodscanner/ApiService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/java/pl/pg/foodscanner/MainActivity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/java/pl/pg/foodscanner/Product.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/java/pl/pg/foodscanner/ProductActivity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/res/layout/activity_add_product.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/res/layout/activity_main.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/res/layout/activity_product.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/res/values/colors.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/res/values/strings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/app/src/main/res/values/themes.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/build.gradle.kts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/gradle.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/gradlew" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/gradlew.bat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/android/settings.gradle.kts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/docs/PROJEKT_SYSTEMU.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/docs/makiety_1.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/docs/makiety_2.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/docs/mockups_src/mock.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/docs/mockups_src/mock2.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/docs/postman_collection.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/.gitattributes" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/mvnw" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/mvnw.cmd" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/src/main/java/pl/pg/foodserver/DataSeeder.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/src/main/java/pl/pg/foodserver/FoodserverApplication.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/src/main/java/pl/pg/foodserver/Product.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/src/main/java/pl/pg/foodserver/ProductController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/src/main/java/pl/pg/foodserver/ProductRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/src/main/resources/application.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/food-product-app/server/src/test/java/pl/pg/foodserver/FoodserverApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -75,12 +24,12 @@
     &quot;assignee&quot;: &quot;mateuszgrzelak52&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/BananaCod/Food-Product-Information-Application-With-Barcode-Scanner.git&quot;,
-    &quot;accountId&quot;: &quot;f5bae702-d71a-498b-935b-b07290f777e4&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/BananaCod/Food-Product-Information-Application-With-Barcode-Scanner.git",
+    "accountId": "feaf2da2-949d-4735-b299-d4122f52f0be"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
 }</component>
@@ -89,25 +38,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;SHELLCHECK.PATH&quot;: &quot;C:\\Users\\mateu\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\Shell Script\\shellcheck.exe&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/mateu/Studia/Przetwarzanie rozproszone w zastosowaniach medycznych/Food-Product-Information-Application-With-Barcode-Scanner&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "SHELLCHECK.PATH": "C:\\Users\\mateu\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\Shell Script\\shellcheck.exe",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Johnny/Food-Product-Information-Application-With-Barcode-Scanner",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>

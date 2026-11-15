@@ -244,3 +244,74 @@ Priorytety wymagań:
 9. Romero Ferreiro C., Lora Pablos D., Gómez de la Cámara A. (2021). Nutrients, 13(8):2783. https://doi.org/10.3390/nu13082783
 10. Holliday N., Leibinger A., Huizinga O. i in. (2023). Obesity Facts. https://doi.org/10.1159/000534542
 11. Jun D., Knowles K., Fazzino T.L. (2025). PLOS ONE, 20(6):e0325479. https://doi.org/10.1371/journal.pone.0325479
+
+---
+
+## 6. Instrukcja uruchomienia
+
+### 6.1 Uruchomienie serwera Spring Boot
+
+Wymagania:
+- Java 21
+- Maven / Maven Wrapper
+
+Przejdź do katalogu serwera i uruchom aplikację:
+
+```bash
+cd server
+./mvnw spring-boot:run
+```
+
+Na systemie Windows:
+
+```bat
+cd server
+mvnw.cmd spring-boot:run
+```
+
+Po uruchomieniu serwer będzie dostępny pod adresem:
+- http://localhost:8080
+- baza H2 będzie zapisana w katalogu `server/data/fooddb`
+- podgląd bazy: http://localhost:8080/h2-console
+
+Dane logowania do H2:
+- JDBC URL: `jdbc:h2:file:./data/fooddb;AUTO_SERVER=TRUE`
+- użytkownik: `sa`
+- hasło: puste
+
+Alternatywnie możesz zbudować gotowy plik JAR:
+
+```bash
+cd server
+./mvnw clean package
+java -jar target/foodserver-0.0.1-SNAPSHOT.jar
+```
+
+### 6.2 Uruchomienie aplikacji Android
+
+1. Otwórz folder `android` w Android Studio.
+2. Poczekaj na synchronizację Gradle i pobranie zależności.
+3. Wybierz emulator Androida lub podłączony telefon z Androidem 8.0+.
+4. Uruchom aplikację z poziomu Android Studio.
+
+Uwaga dotycząca połączenia z serwerem:
+- w emulatorze jest ustawione: `http://10.0.2.2:8080/`
+- na fizycznym telefonie trzeba zmienić adres w pliku `android/app/src/main/java/pl/pg/foodscanner/ApiClient.java` na adres komputera w sieci lokalnej, np.:
+
+```java
+private static final String SERVER_URL = "http://192.168.1.24:8080/";
+```
+
+Jeśli aplikacja nie może połączyć się z serwerem, wyświetli komunikat: „Brak połączenia z serwerem”.
+
+### 6.3 Typowy scenariusz działania
+
+1. Uruchom serwer.
+2. Uruchom aplikację Android.
+3. Zeskanuj kod kreskowy albo wpisz go ręcznie.
+4. Aplikacja wysyła zapytanie `GET /api/products/{barcode}` do serwera.
+5. Jeśli produkt istnieje, pokazują się jego dane odżywcze.
+6. Jeśli produktu nie ma, aplikacja proponuje dodanie nowego rekordu.
+7. Po dodaniu produktu, formularz wysyła `POST /api/products` i rekord trafia do bazy danych.
+
+---
