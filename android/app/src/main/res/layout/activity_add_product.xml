@@ -11,9 +11,33 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <Button
+            android:id="@+id/buttonBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Wróć" />
+
+        <Button
+            android:id="@+id/buttonPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Zrób zdjęcie produktu" />
+
+        <ImageView
+            android:id="@+id/imagePreview"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="Podgląd zdjęcia produktu"
+            android:scaleType="centerInside"
+            android:visibility="gone" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             android:text="Wartości odżywcze podaj na 100 g produktu."
             android:textColor="@color/gray" />
@@ -95,5 +119,12 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Zapisz" />
+
+        <Button
+            android:id="@+id/buttonBackBottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Wróć" />
     </LinearLayout>
 </ScrollView>
