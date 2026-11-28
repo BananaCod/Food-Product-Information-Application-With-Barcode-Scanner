@@ -55,7 +55,7 @@ Celem projektu jest przygotowanie aplikacji mobilnej, która pokazuje informacje
 | Klient | Java, Android Studio |
 | Serwer | Java (Spring Boot) |
 | Baza danych | relacyjna baza danych (H2 zapisywana w pliku na etapie projektu, PostgreSQL / MySQL docelowo) |
-| Źródło danych | Open Food Facts (zrzut CSV, produkty sprzedawane w Polsce) |
+| Źródło danych | Open Food Facts (plik CSV z produktami sprzedawanymi w Polsce) |
 | Komunikacja | REST, format JSON, protokół HTTP |
 | Liczba endpointów | minimum 3 (zrealizowano 3) |
 | Wielu klientów | serwer obsługuje równoległe zapytania od wielu aplikacji |
@@ -76,12 +76,10 @@ Celem projektu jest przygotowanie aplikacji mobilnej, która pokazuje informacje
 - `H2` / `PostgreSQL` – baza danych.
 
 
-**Narzędzia pomocnicze:**
-- Python 3 (tylko biblioteka standardowa) – skrypt `server/pobierz_dump.py`, który przygotowuje plik CSV z danymi produktów.
-
-
 ### Architektura (schemat)
 
+
+```
 [Telefon 1] ─┐
 [Telefon 2] ─┼──  HTTP + JSON (REST)  ──>  [Serwer Spring Boot]  ──>  [Baza danych H2]
 [Telefon N] ─┘                                    │                          ▲
@@ -89,6 +87,7 @@ Celem projektu jest przygotowanie aplikacji mobilnej, która pokazuje informacje
                                                   │  zdjęcia/gramatury)      │
                                                   ▼                    [openfoodfacts_sample.csv]
                                          [API Open Food Facts]
+```
 
 Zdjęcia produktów nie są przechowywane na serwerze. W bazie zapisany jest tylko link, a aplikacja pobiera obraz bezpośrednio z serwerów Open Food Facts.
 
@@ -250,7 +249,7 @@ Priorytety wymagań:
 | 5 | Użytkownik może wypełnić formularz z danymi nowego produktu i wysłać go na serwer. | Must | ✔ |
 | 6 | Serwer zapisuje nowy produkt w bazie danych. | Must | ✔ |
 | 7 | Użytkownik może wpisać kod kreskowy ręcznie (gdy skanowanie nie działa). | Should | ✔ |
-| 8 | Serwer nie pozwala dodać drugiego produktu z tym samym kodem kreskowym. | Should | ✔ |
+| 8 | Serwer nie pozwala dodać drugiego produktu z tym samym kodem kreskowym. | Should | ✔ (potwierdzone testem, sekcja 7) |
 | 9 | Serwer udostępnia listę wszystkich produktów. | Should | ✔ |
 | 10 | Użytkownik może poprawić dane istniejącego produktu. | Could | nie zrealizowano |
 | 11 | Aplikacja pokazuje zdjęcie produktu (a gdy go brak, ikonę zastępczą) oraz gramaturę opakowania, jeśli są dostępne. | Should | ✔ |
@@ -269,10 +268,10 @@ Priorytety wymagań:
 | 2 | Serwer napisany w Javie (Spring Boot). | Must | ✔ |
 | 3 | Komunikacja przez REST API, dane w formacie JSON. | Must | ✔ |
 | 4 | Serwer ma co najmniej 3 endpointy REST. | Must | ✔ |
-| 5 | Serwer obsługuje wielu klientów jednocześnie. | Must | ✔ (test obciążeniowy do wykonania) |
+| 5 | Serwer obsługuje wielu klientów jednocześnie. | Must | ✔ (potwierdzone testem, sekcja 7) |
 | 6 | Dane są przechowywane w bazie danych (nie znikają po restarcie serwera – w wersji docelowej). | Must | ✔ |
 | 7 | Walidacja danych: kod kreskowy tylko z cyfr (8 lub 13 znaków – EAN-8 / EAN-13), wartości odżywcze nie mogą być ujemne, nazwa jest wymagana, gramatura musi być większa od zera. | Should | ✔ |
-| 8 | Odpowiedź serwera na zapytanie w sieci lokalnej w czasie poniżej 1 s. | Should | do zmierzenia w testach |
+| 8 | Odpowiedź serwera na zapytanie w sieci lokalnej w czasie poniżej 1 s. | Should | ✔ (najdłuższa odpowiedź w teście: 244 ms, na jednym komputerze) |
 | 9 | Prosty i czytelny interfejs, aplikacja w języku polskim. | Should | ✔ |
 | 10 | Aplikacja pokazuje czytelny komunikat, gdy nie ma połączenia z serwerem. | Should | ✔ |
 | 11 | Serwer zwraca poprawne kody HTTP (`200`, `201`, `400`, `404`, `409`). | Should | ✔ |
@@ -340,7 +339,6 @@ Priorytety wymagań:
 
 - Open Food Facts – otwarta, tworzona przez użytkowników baza produktów spożywczych: [https://world.openfoodfacts.org](https://world.openfoodfacts.org)
 - Dokumentacja API Open Food Facts: [https://openfoodfacts.github.io/openfoodfacts-server/api/](https://openfoodfacts.github.io/openfoodfacts-server/api/)
-- Zrzut danych (CSV) Open Food Facts: [https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz](https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz)
 
 
 ---
@@ -443,14 +441,84 @@ Pierwsze wyszukanie produktu, który nie ma zapisanego zdjęcia, może potrwać 
 
 ### 6.4 Dane startowe
 
-Katalog `server/data/` (baza H2 i plik `openfoodfacts_sample.csv` z produktami z Open Food Facts) jest ignorowany przez Git, więc nie ma go w repozytorium. Plik CSV z danymi został wcześniej przygotowany na podstawie zrzutu danych Open Food Facts (produkty sprzedawane w Polsce, z kompletnymi wartościami odżywczymi i kodem EAN-8 lub EAN-13).
 
-Przy pierwszym uruchomieniu serwera `ProductImporter` wczytuje produkty z pliku `server/data/openfoodfacts_sample.csv`, ale tylko wtedy, gdy baza jest pusta. Bez tego pliku serwer wystartuje z pustą bazą, a produkty można dodawać przez aplikację (`POST /api/products`).
-
-Stan bazy w naszym środowisku (28.11.2026): **24 703** produkty, z czego **16 442** miało zapisany link do zdjęcia i **11 136** gramaturę opakowania.
+Katalog `server/data/` (baza H2 i plik `openfoodfacts_sample.csv` z produktami z Open Food Facts) jest ignorowany przez Git, więc nie ma go w repozytorium. Plik CSV został wcześniej przygotowany na podstawie zrzutu danych Open Food Facts (produkty sprzedawane w Polsce, z kompletnymi wartościami odżywczymi i kodem EAN-8 lub EAN-13).
 
 
-## 7. Koszyk
+Przy pierwszym uruchomieniu serwera `ProductImporter` wczytuje produkty z pliku `server/data/openfoodfacts_sample.csv`, ale tylko wtedy, gdy baza jest pusta. Bez tego pliku serwer wystartuje z pustą bazą, a produkty można dodawać przez aplikację.
+
+
+Stan bazy w naszym środowisku (28.11.2026): **24 703** produkty, z czego **16 442** ma zapisany link do zdjęcia. Braki w zdjęciach i gramaturze wynikają z niekompletności danych w Open Food Facts.
+
+
+---
+
+
+## 7. Testy
+
+
+### 7.1 Test wielu użytkowników jednocześnie
+
+
+Plik `server/test_wielu_uzytkownikow.py` to skrypt w Pythonie (tylko biblioteka standardowa), który symuluje wielu klientów korzystających z serwera w tej samej chwili. Każdy „wirtualny użytkownik" działa w osobnym wątku i wysyła zapytania do serwera tak samo jak aplikacja na telefonie. Dla każdej odpowiedzi skrypt zapisuje, czy zapytanie się powiodło, i mierzy czas odpowiedzi.
+
+
+Uruchomienie (serwer musi działać):
+
+
+```bash
+cd server
+python test_wielu_uzytkownikow.py
+```
+
+
+Skrypt wykonuje cztery testy.
+
+
+**Test 1 – 20 użytkowników dodaje ten sam produkt w tej samej chwili.**
+Sprawdza zasadę, że kod kreskowy jest unikalny. Oczekiwane jest, że dokładnie jednemu użytkownikowi uda się dodać produkt, a pozostałym 19 serwer odmówi jako duplikatom. Dzięki temu w bazie nie powstają zdublowane rekordy, nawet gdy kilka osób kliknie „Dodaj" jednocześnie.
+
+
+**Test 2 – 50 użytkowników pobiera informacje o istniejących produktach.**
+Sprawdza odczyt z bazy przy dużym ruchu. Każdy z 50 użytkowników ma dostać dane produktu, a odpowiedź ma trwać krócej niż 1 sekundę. Skrypt losuje tylko produkty ze zdjęciem, żeby serwer nie odpytywał Open Food Facts i pomiar dotyczył samej bazy.
+
+
+**Test 3 – 20 użytkowników dodaje różne produkty jednocześnie.**
+Sprawdza, czy równoległe zapisy różnych produktów nie przeszkadzają sobie nawzajem. Oczekiwane jest, że wszystkie 20 produktów zostanie poprawnie dodanych.
+
+
+**Test 4 – 30 użytkowników pyta o produkt, którego nie ma w bazie.**
+Sprawdza, czy przy dużym ruchu serwer konsekwentnie informuje, że produkt nie istnieje, i robi to szybko.
+
+
+Testy 1 i 3 dodają do bazy produkty testowe o nazwie „TEST wielu uzytkownikow". Można je usunąć w konsoli H2 (http://localhost:8080/h2-console), np. `DELETE FROM PRODUCT WHERE NAME = 'TEST wielu uzytkownikow';` (nazwę tabeli warto sprawdzić w panelu konsoli).
+
+
+### 7.2 Wyniki testów
+
+
+Data wykonania: **28.11.2026**. Serwer i skrypt działały na tym samym komputerze, a baza zawierała 24 703 produkty.
+
+
+| Nr | Co się stało | Średni czas odpowiedzi | Najdłuższa odpowiedź | Wynik |
+|---|---|---|---|---|
+| 1 | 1 próba dodania zakończyła się sukcesem, 19 pozostałych zostało odrzuconych jako duplikaty (nic się nie zdublowało) | 219 ms | 244 ms | zaliczony |
+| 2 | wszystkie 50 zapytań o istniejące produkty zakończyło się sukcesem | 27 ms | 45 ms | zaliczony |
+| 3 | wszystkie 20 różnych produktów zostało dodanych | 50 ms | 74 ms | zaliczony |
+| 4 | wszystkie 30 zapytań o nieistniejący produkt dostało poprawną odpowiedź „nie znaleziono" | 13 ms | 20 ms | zaliczony |
+
+
+**Wnioski:**
+- Wszystkie 4 testy zakończyły się powodzeniem, a serwer nie zwrócił żadnego błędu wewnętrznego.
+- Przy równoległym dodawaniu tego samego produktu powstał dokładnie jeden rekord, więc kod kreskowy rzeczywiście jest unikalny nawet pod obciążeniem.
+- Najdłuższa odpowiedź trwała 244 ms, czyli poniżej założonej 1 sekundy.
+- Pomiar wykonano na jednym komputerze (localhost). W sieci Wi-Fi czasy mogą być nieco dłuższe.
+
+
+---
+
+
+## 8. Koszyk
 
 
 Koszyk pozwala policzyć wartości odżywcze zestawu produktów.
@@ -474,14 +542,14 @@ wartość = wartość na 100 g × gramatura / 100
 ---
 
 
-## 8. Ograniczenia i dalszy rozwój
+## 9. Ograniczenia i dalszy rozwój
 
 
 - Brak edycji danych produktu (`PUT /api/products/{barcode}`) oraz moderacji danych dodawanych przez użytkowników.
-- Brak uwierzytelniania użytkowników i zabezpieczeń (komunikacja przez HTTP, `usesCleartextTraffic`), co jest akceptowalne w projekcie zaliczeniowym w sieci lokalnej.
+- Brak uwierzytelniania użytkowników i zabezpieczeń (komunikacja przez HTTP), co jest akceptowalne w projekcie zaliczeniowym w sieci lokalnej.
 - Baza H2 jest lokalna dla każdego komputera z serwerem. W wersji docelowej należy użyć PostgreSQL / MySQL.
 - Dane z Open Food Facts są tworzone przez społeczność, więc mogą zawierać błędy lub być nieaktualne [10]. Część produktów nie ma zdjęcia ani gramatury.
 - Dla produktów z gramaturą podaną w mililitrach przyjmujemy uproszczenie 1 ml ≈ 1 g.
-- Do wykonania: test obciążeniowy wielu klientów, kolekcja zapytań w Postmanie i pomiar czasu odpowiedzi serwera.
+- Test wielu użytkowników wykonano na jednym komputerze. Nie wykonano jeszcze testów w sieci Wi-Fi z kilkoma telefonami ani kolekcji zapytań w Postmanie.
 - Możliwe rozszerzenia: lista produktów i wyszukiwanie po nazwie w aplikacji, zapis koszyka, paginacja listy produktów, pełne pobieranie nowych produktów z API Open Food Facts dla nieznanych kodów.
 - Dane i zdjęcia pochodzą z Open Food Facts i podlegają jego licencji (warunki ponownego wykorzystania opisane na stronie projektu).
