@@ -12,8 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Importer danych uruchamiany raz, gdy baza jest pusta.
-// Zamiast wpisywać dane ręcznie w DataSeeder, odczytuje je z lokalnego pliku CSV
-// i dodaje je do tabeli products.
+// Odczytuje produkty z lokalnego pliku CSV i dodaje je do tabeli products.
+// Format: barcode,name,brand,kcal,protein,fat,carbohydrates,sugars,salt[,weight,imageUrl]
 @Component
 public class ProductImporter implements CommandLineRunner {
 
@@ -76,7 +76,7 @@ public class ProductImporter implements CommandLineRunner {
             return null;
         }
 
-        return new Product(
+        Product product = new Product(
                 barcode,
                 name,
                 brand,
@@ -87,6 +87,15 @@ public class ProductImporter implements CommandLineRunner {
                 parseDouble(values[7]),
                 parseDouble(values[8])
         );
+
+        // opcjonalne kolumny: gramatura opakowania i link do zdjęcia
+        if (values.length > 9) {
+            product.setWeight(parseDouble(values[9]));
+        }
+        if (values.length > 10 && !clean(values[10]).isBlank()) {
+            product.setImageUrl(clean(values[10]));
+        }
+        return product;
     }
 
     private String clean(String value) {

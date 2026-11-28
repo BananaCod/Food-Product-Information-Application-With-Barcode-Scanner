@@ -15,4 +15,6 @@ public class Product implements Serializable {
     public Double carbohydrates;
     public Double sugars;
     public Double salt;
+    public Double weight;     // gramatura całego opakowania w g (może być null)
+    public String imageUrl;   // link do zdjęcia (może być null)
 }

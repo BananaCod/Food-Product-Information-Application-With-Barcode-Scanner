@@ -11,6 +11,15 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <ImageView
+            android:id="@+id/imageProduct"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="Zdjęcie produktu"
+            android:scaleType="fitCenter" />
+
         <TextView
             android:id="@+id/textName"
             android:layout_width="match_parent"
@@ -27,6 +36,12 @@
 
         <TextView
             android:id="@+id/textBarcode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/gray" />
+
+        <TextView
+            android:id="@+id/textWeight"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="@color/gray" />
@@ -173,10 +188,17 @@
         </LinearLayout>
 
         <Button
-            android:id="@+id/buttonBack"
+            android:id="@+id/buttonAddToBasket"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
+            android:text="Dodaj do koszyka" />
+
+        <Button
+            android:id="@+id/buttonBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="Wróć" />
     </LinearLayout>
 </ScrollView>

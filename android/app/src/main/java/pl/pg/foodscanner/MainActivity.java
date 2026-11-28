@@ -16,7 +16,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-// Ekran główny: skanowanie kodu albo wpisanie go ręcznie.
+// Ekran główny: skanowanie kodu albo wpisanie go ręcznie, przejście do koszyka.
 public class MainActivity extends AppCompatActivity {
 
     private EditText editBarcode;
@@ -38,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
         editBarcode = findViewById(R.id.editBarcode);
         Button buttonScan = findViewById(R.id.buttonScan);
         Button buttonSearch = findViewById(R.id.buttonSearch);
+        Button buttonBasket = findViewById(R.id.buttonBasket);
 
         buttonScan.setOnClickListener(v -> {
             ScanOptions options = new ScanOptions();
@@ -49,6 +50,9 @@ public class MainActivity extends AppCompatActivity {
             String code = editBarcode.getText().toString().trim();
             findProduct(code);
         });
+
+        buttonBasket.setOnClickListener(v ->
+                startActivity(new Intent(this, BasketActivity.class)));
     }
 
     // Pytamy serwer o produkt: GET /api/products/{kod}

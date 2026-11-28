@@ -14,7 +14,7 @@ import retrofit2.Response;
 // Formularz dodawania produktu: POST /api/products
 public class AddProductActivity extends AppCompatActivity {
 
-    private EditText editBarcode, editName, editBrand, editKcal, editProtein,
+    private EditText editBarcode, editName, editBrand, editWeight, editKcal, editProtein,
             editFat, editCarbohydrates, editSugars, editSalt;
 
     @Override
@@ -25,6 +25,7 @@ public class AddProductActivity extends AppCompatActivity {
         editBarcode = findViewById(R.id.editBarcode);
         editName = findViewById(R.id.editName);
         editBrand = findViewById(R.id.editBrand);
+        editWeight = findViewById(R.id.editWeight);
         editKcal = findViewById(R.id.editKcal);
         editProtein = findViewById(R.id.editProtein);
         editFat = findViewById(R.id.editFat);
@@ -39,18 +40,26 @@ public class AddProductActivity extends AppCompatActivity {
         buttonSave.setOnClickListener(v -> save());
     }
 
+    private double parse(EditText field) {
+        return Double.parseDouble(field.getText().toString().trim().replace(',', '.'));
+    }
+
     private void save() {
         Product product = new Product();
         try {
-            product.barcode = editBarcode.getText().toString();
-            product.name = editName.getText().toString();
-            product.brand = editBrand.getText().toString();
-            product.kcal = Double.parseDouble(editKcal.getText().toString());
-            product.protein = Double.parseDouble(editProtein.getText().toString());
-            product.fat = Double.parseDouble(editFat.getText().toString());
-            product.carbohydrates = Double.parseDouble(editCarbohydrates.getText().toString());
-            product.sugars = Double.parseDouble(editSugars.getText().toString());
-            product.salt = Double.parseDouble(editSalt.getText().toString());
+            product.barcode = editBarcode.getText().toString().trim();
+            product.name = editName.getText().toString().trim();
+            product.brand = editBrand.getText().toString().trim();
+            product.kcal = parse(editKcal);
+            product.protein = parse(editProtein);
+            product.fat = parse(editFat);
+            product.carbohydrates = parse(editCarbohydrates);
+            product.sugars = parse(editSugars);
+            product.salt = parse(editSalt);
+
+            // gramatura jest opcjonalna
+            String weight = editWeight.getText().toString().trim();
+            product.weight = weight.isEmpty() ? null : Double.parseDouble(weight.replace(',', '.'));
         } catch (NumberFormatException e) {
             Toast.makeText(this, "Uzupełnij wszystkie wartości liczbami", Toast.LENGTH_LONG).show();
             return;

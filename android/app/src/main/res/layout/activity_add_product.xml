@@ -15,7 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Wartości podaj na 100 g produktu."
+            android:text="Wartości odżywcze podaj na 100 g produktu."
             android:textColor="@color/gray" />
 
         <EditText
@@ -23,7 +23,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Kod kreskowy"
-            android:inputType="number" android:maxLength="13" />
+            android:inputType="number"
+            android:maxLength="13" />
 
         <EditText
             android:id="@+id/editName"
@@ -38,6 +39,13 @@
             android:layout_height="wrap_content"
             android:hint="Marka"
             android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editWeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Gramatura całego opakowania (g) - opcjonalnie"
+            android:inputType="numberDecimal" />
 
         <EditText
             android:id="@+id/editKcal"

@@ -2,16 +2,21 @@ package pl.pg.foodserver;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 // Endpointy REST (dane w JSON):
 //   GET  /api/products            - lista wszystkich produktów
@@ -20,8 +25,25 @@ import java.util.Optional;
 @RestController
 public class ProductController {
 
+    private static final Pattern QUANTITY =
+            Pattern.compile("^\\s*(\\d+(?:[.,]\\d+)?)\\s*(kg|g|ml|l)\\b", Pattern.CASE_INSENSITIVE);
+
     @Autowired
     private ProductRepository repository;
+
+    // Klient Open Food Facts - tylko do uzupełniania zdjęcia i gramatury
+    private final RestClient offClient = createOffClient();
+
+    private static RestClient createOffClient() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(Duration.ofSeconds(3));
+        factory.setReadTimeout(Duration.ofSeconds(5));
+        return RestClient.builder()
+                .baseUrl("https://world.openfoodfacts.org")
+                .requestFactory(factory)
+                .defaultHeader("User-Agent", "FoodScanner/1.0 (projekt studencki PG)")
+                .build();
+    }
 
     @GetMapping("/api/products")
     public List<Product> getAllProducts() {
@@ -30,11 +52,85 @@ public class ProductController {
 
     @GetMapping("/api/products/{barcode}")
     public ResponseEntity<Object> getProduct(@PathVariable String barcode) {
-        Optional<Product> product = repository.findById(barcode);
-        if (product.isEmpty()) {
+        Optional<Product> found = repository.findById(barcode);
+        if (found.isEmpty()) {
             return ResponseEntity.status(404).body(error("Nie znaleziono produktu"));
         }
-        return ResponseEntity.ok(product.get());
+        Product product = found.get();
+
+        // brak informacji o zdjęciu (null) -> jednorazowo dopytujemy Open Food Facts
+        if (product.getImageUrl() == null) {
+            completeFromOpenFoodFacts(product);
+        }
+        return ResponseEntity.ok(product);
+    }
+
+    // Uzupełnia zdjęcie i gramaturę. Gdy zdjęcia nie ma, zapisujemy "" (żeby nie pytać ponownie).
+    // Gdy nie ma sieci, nic nie zapisujemy i spróbujemy przy następnym zapytaniu.
+    private void completeFromOpenFoodFacts(Product product) {
+        String image = "";
+        try {
+            Map<?, ?> body = offClient.get()
+                    .uri("/api/v2/product/{code}.json?fields={f}", product.getBarcode(),
+                            "product_quantity,quantity,image_front_small_url,image_front_url,image_small_url")
+                    .retrieve()
+                    .body(Map.class);
+
+            if (body != null && body.get("product") instanceof Map<?, ?> p) {
+                image = firstText(p, "image_front_small_url", "image_front_url", "image_small_url");
+
+                if (product.getWeight() == null) {
+                    Double weight = toDouble(p.get("product_quantity"));
+                    if (weight == null) {
+                        weight = parseQuantity(text(p.get("quantity")));
+                    }
+                    if (weight != null && weight > 0) {
+                        product.setWeight(weight);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            return;
+        }
+        product.setImageUrl(image);
+        repository.save(product);
+    }
+
+    private String firstText(Map<?, ?> map, String... keys) {
+        for (String key : keys) {
+            String value = text(map.get(key));
+            if (!value.isBlank()) {
+                return value;
+            }
+        }
+        return "";
+    }
+
+    private String text(Object o) {
+        return o == null ? "" : o.toString().trim();
+    }
+
+    private Double toDouble(Object o) {
+        if (o instanceof Number n) {
+            return n.doubleValue();
+        }
+        try {
+            String s = text(o);
+            return s.isEmpty() ? null : Double.parseDouble(s);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    // "400 g", "1,5 l" -> gramy (ml traktujemy jak g)
+    private Double parseQuantity(String quantity) {
+        Matcher m = QUANTITY.matcher(quantity);
+        if (!m.find()) {
+            return null;
+        }
+        double value = Double.parseDouble(m.group(1).replace(',', '.'));
+        String unit = m.group(2).toLowerCase();
+        return (unit.equals("kg") || unit.equals("l")) ? value * 1000 : value;
     }
 
     // synchronized - gdy dwa telefony dodają ten sam kod w tej samej chwili,
@@ -66,6 +162,9 @@ public class ProductController {
         if (isNegative(p.getKcal()) || isNegative(p.getProtein()) || isNegative(p.getFat())
                 || isNegative(p.getCarbohydrates()) || isNegative(p.getSugars()) || isNegative(p.getSalt())) {
             return "Wartości odżywcze nie mogą być ujemne";
+        }
+        if (p.getWeight() != null && p.getWeight() <= 0) {
+            return "Gramatura musi być większa od zera";
         }
         return null;
     }

@@ -45,5 +45,12 @@
             android:layout_height="wrap_content"
             android:text="Szukaj" />
 
+        <Button
+            android:id="@+id/buttonBasket"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Koszyk" />
+
     </LinearLayout>
 </ScrollView>

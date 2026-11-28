@@ -1,11 +1,12 @@
 package pl.pg.foodserver;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 // Produkt spożywczy = jeden wiersz w tabeli "products" w bazie danych.
-// Wszystkie wartości odżywcze są podane na 100 g.
+// Wartości odżywcze są podane na 100 g. Gramatura (weight) dotyczy całego opakowania.
 @Entity
 @Table(name = "products")
 public class Product {
@@ -21,6 +22,10 @@ public class Product {
     private Double carbohydrates;// węglowodany (wymagane)
     private Double sugars;       // cukry (może być puste)
     private Double salt;         // sól (może być pusta)
+    private Double weight;       // gramatura opakowania w g (może być pusta)
+
+    @Column(length = 1000)
+    private String imageUrl;     // link do zdjęcia (może być pusty)
 
     public Product() {
     }
@@ -64,4 +69,10 @@ public class Product {
 
     public Double getSalt() { return salt; }
     public void setSalt(Double salt) { this.salt = salt; }
+
+    public Double getWeight() { return weight; }
+    public void setWeight(Double weight) { this.weight = weight; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }
