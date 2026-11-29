@@ -58,7 +58,7 @@ Aplikacja i serwer wymieniają dane w formacie **JSON** przez **REST API**. Serw
 | Źródło danych | Open Food Facts (plik CSV z produktami sprzedawanymi w Polsce) |
 | Zdjęcia produktów | z Open Food Facts albo zrobione aparatem w aplikacji (zapisywane na serwerze) |
 | Komunikacja | REST, JSON, HTTP |
-| Liczba endpointów | minimum 3 (zrealizowano 4) |
+| Liczba endpointów | minimum 3  |
 | Wielu klientów | serwer obsługuje równoległe zapytania |
 
 ### 2.2 Biblioteki
@@ -103,11 +103,10 @@ Zdjęcie zrobione w aplikacji ma pierwszeństwo. Jeśli produkt ma już zdjęcie
 
 | Metoda | Adres | Opis | Kody odpowiedzi | Status |
 |---|---|---|---|---|
-| `GET` | `/api/products/{barcode}` | Pobiera produkt po kodzie kreskowym. Jeśli produkt nie ma zdjęcia, serwer jednorazowo pyta Open Food Facts o zdjęcie i gramaturę, zapisuje wynik w bazie i zwraca go klientowi. | `200`, `404` | zrealizowano |
-| `POST` | `/api/products` | Dodaje nowy produkt. | `201`, `400`, `409` | zrealizowano |
-| `GET` | `/api/products` | Zwraca listę wszystkich produktów. | `200` | zrealizowano |
-| `POST` | `/api/products/{barcode}/image` | Wysyła zdjęcie produktu (multipart, pole `file`). Plik trafia do `server/data/images/`, a w bazie zapisuje się link. | `200`, `400`, `404` | zrealizowano |
-| `PUT` | `/api/products/{barcode}` | Aktualizuje dane produktu. | – | nie zaimplementowano (opcjonalnie) |
+| `GET` | `/api/products/{barcode}` | Pobiera produkt po kodzie kreskowym. Jeśli produkt nie ma zdjęcia, serwer jednorazowo pyta Open Food Facts o zdjęcie i gramaturę, zapisuje wynik w bazie i zwraca go klientowi. | `200`, `404` |
+| `POST` | `/api/products` | Dodaje nowy produkt. | `201`, `400`, `409` |
+| `GET` | `/api/products` | Zwraca listę wszystkich produktów. | `200` |
+| `POST` | `/api/products/{barcode}/image` | Wysyła zdjęcie produktu (multipart, pole `file`). Plik trafia do `server/data/images/`, a w bazie zapisuje się link. | `200`, `400`, `404` | 
 
 Zdjęcia zapisane na serwerze są dostępne pod adresem `/images/{barcode}.jpg`.
 
@@ -134,12 +133,12 @@ Zdjęcia zapisane na serwerze są dostępne pod adresem `/images/{barcode}.jpg`.
 | Pole | Opis |
 |---|---|
 | `barcode` | Kod kreskowy (8 lub 13 cyfr). Jest kluczem głównym produktu. |
-| `name` | Nazwa produktu (wymagana). |
-| `brand` | Marka (może być pusta). |
-| `kcal`, `protein`, `fat`, `carbohydrates` | Wartości odżywcze na 100 g (wymagane). |
-| `sugars`, `salt` | Cukry i sól na 100 g (mogą być puste). |
-| `weight` | Gramatura całego opakowania w gramach (może być pusta). |
-| `imageUrl` | Link do zdjęcia (może być pusty albo `""`, gdy zdjęcia nie ma). |
+| `name` | Nazwa produktu |
+| `brand` | Marka  |
+| `kcal`, `protein`, `fat`, `carbohydrates` | Wartości odżywcze na 100 g. |
+| `sugars`, `salt` | Cukry i sól na 100 g. |
+| `weight` | Gramatura całego opakowania w gramach. |
+| `imageUrl` | Link do zdjęcia. |
 
 ### 3.4 Przykładowy błąd
 
@@ -354,11 +353,8 @@ java -jar target/foodserver-0.0.1-SNAPSHOT.jar
 Adres serwera ustawia się w pliku `android/app/src/main/java/pl/pg/foodscanner/ApiClient.java`:
 
 - w emulatorze: `http://10.0.2.2:8080/`,
-- na fizycznym telefonie: adres komputera w sieci lokalnej, np.
+- na fizycznym telefonie: adres komputera w sieci lokalnej.
 
-```java
-private static final String SERVER_URL = "http://192.168.1.24:8080/";
-```
 
 Aplikacja prosi o zgodę na użycie aparatu przy robieniu zdjęcia produktu. Zdjęcia są pobierane z internetu lub z naszego serwera, więc urządzenie musi mieć dostęp do sieci.
 
@@ -373,7 +369,7 @@ Aplikacja prosi o zgodę na użycie aparatu przy robieniu zdjęcia produktu. Zdj
 7. W formularzu użytkownik wypełnia dane i może kliknąć „Zrób zdjęcie produktu". Po zrobieniu zdjęcia widzi jego podgląd.
 8. Po kliknięciu „Zapisz" aplikacja wysyła `POST /api/products`, a rekord trafia do bazy. Jeśli jest zdjęcie, aplikacja wysyła je zaraz potem na `POST /api/products/{barcode}/image`.
 9. Z ekranu produktu można dodać go do koszyka, wybrać gramaturę i otworzyć koszyk z ekranu głównego.
-10. Przyciski „Wróć" (na górze i na dole formularza) zamykają ekran bez zapisywania produktu.
+10. Przyciski „Wróć" zamykają ekran bez zapisywania produktu.
 
 Pierwsze wyszukanie produktu bez zdjęcia może potrwać kilka sekund, bo serwer pyta wtedy API Open Food Facts. Wynik jest zapisywany w bazie, więc kolejne zapytania są szybkie.
 
@@ -381,21 +377,45 @@ Pierwsze wyszukanie produktu bez zdjęcia może potrwać kilka sekund, bo serwer
 
 ## 8. Dane startowe
 
-Katalog `server/data/` (baza H2, zdjęcia i plik `openfoodfacts_sample.csv`) jest ignorowany przez Git, więc nie ma go w repozytorium. Plik CSV powstał ze zrzutu danych Open Food Facts. Zawiera produkty sprzedawane w Polsce, z pełnymi wartościami odżywczymi i kodem EAN-8 lub EAN-13.
+### 8.1 Skąd pochodzą dane
 
-Przy pierwszym uruchomieniu serwera `ProductImporter` wczytuje produkty z pliku `server/data/openfoodfacts_sample.csv`, ale tylko wtedy, gdy baza jest pusta. Bez tego pliku serwer wystartuje z pustą bazą, a produkty można dodawać przez aplikację.
+Dane o produktach pochodzą z **Open Food Facts**. To otwarta baza produktów spożywczych tworzona przez użytkowników z całego świata.
 
-Stan bazy w naszym środowisku (28.11.2026): **24 703** produkty, z czego **16 442** ma zapisany link do zdjęcia. Braki w zdjęciach i gramaturze wynikają z niekompletnych danych w Open Food Facts.
+- Strona z danymi do pobrania: [https://world.openfoodfacts.org/data](https://world.openfoodfacts.org/data)
+- Plik CSV z wszystkimi produktami spożywczymi: [en.openfoodfacts.org.products.csv.gz](https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz). Open Food Facts odświeża go co noc. Po rozpakowaniu ma około 9 GB.
+- Opis kolumn w pliku: [data-fields.txt](https://static.openfoodfacts.org/data/data-fields.txt)
+- Dokumentacja API (używamy jej do uzupełniania zdjęć i gramatury): [https://openfoodfacts.github.io/openfoodfacts-server/api/](https://openfoodfacts.github.io/openfoodfacts-server/api/)
 
----
+### 8.2 Jak powstał plik `openfoodfacts_sample.csv`
+
+Pobraliśmy pełny zrzut z Open Food Facts i zostawiliśmy tylko potrzebne rekordy i kolumny:
+
+1. Wybraliśmy produkty sprzedawane w Polsce.
+2. Zostawiliśmy tylko produkty z kodem EAN-8 lub EAN-13.
+3. Zostawiliśmy tylko produkty z pełnymi wartościami odżywczymi (kalorie, białko, tłuszcz, węglowodany).
+4. Zapisaliśmy kolumny: kod kreskowy, nazwa, marka, kcal, białko, tłuszcz, węglowodany, cukry, sól (wartości na 100 g).
+
+Plik jest w kodowaniu UTF-8.
+
+### 8.3 Import do bazy
+
+Przy pierwszym uruchomieniu serwera `ProductImporter` wczytuje produkty z tego pliku, ale tylko wtedy, gdy baza jest pusta. Bez pliku serwer wystartuje z pustą bazą, a produkty można dodawać przez aplikację.
+
+### 8.4 Stan bazy
+
+W naszym środowisku baza ma **24 703** produkty, z czego **16 442** ma zapisany link do zdjęcia. Braki w zdjęciach i gramaturze wynikają z niekompletnych danych w Open Food Facts. Serwer uzupełnia je przy pierwszym wyszukaniu produktu.
+
+### 8.5 Licencja danych
+
+Baza Open Food Facts jest udostępniona na licencji **ODbL** (Open Database License), a pojedyncze dane na licencji **DbCL**. Przy korzystaniu z danych trzeba podać źródło. Szczegóły: [https://world.openfoodfacts.org/data](https://world.openfoodfacts.org/data) [48][130].
 
 ## 9. Testy
 
 ### 9.1 Test wielu użytkowników jednocześnie
 
-Plik `server/test_wielu_uzytkownikow.py` to skrypt w Pythonie (tylko biblioteka standardowa). Symuluje wielu klientów, którzy korzystają z serwera w tej samej chwili. Każdy „wirtualny użytkownik" działa w osobnym wątku i wysyła zapytania tak jak aplikacja na telefonie. Skrypt zapisuje, czy każde zapytanie się powiodło, i mierzy czas odpowiedzi.
+Plik `server/test_wielu_uzytkownikow.py` to skrypt w Pythonie. Symuluje wielu klientów, którzy korzystają z serwera w tej samej chwili. Każdy „wirtualny użytkownik" działa w osobnym wątku i wysyła zapytania tak jak aplikacja na telefonie. Skrypt zapisuje, czy każde zapytanie się powiodło, i mierzy czas odpowiedzi.
 
-Uruchomienie (serwer musi działać):
+Uruchomienie:
 
 ```bash
 cd server
@@ -411,15 +431,9 @@ python test_wielu_uzytkownikow.py
 
 W teście 2 skrypt losuje tylko produkty ze zdjęciem. Dzięki temu serwer nie pyta Open Food Facts, a pomiar dotyczy samej bazy.
 
-Testy 1 i 3 dodają do bazy produkty o nazwie „TEST wielu uzytkownikow". Usuniesz je w konsoli H2 (`http://localhost:8080/h2-console`):
-
-```sql
-DELETE FROM PRODUCTS WHERE NAME = 'TEST wielu uzytkownikow';
-```
-
 ### 9.2 Wyniki testów
 
-Data wykonania: **28.11.2026**. Serwer i skrypt działały na tym samym komputerze, a baza zawierała 24 703 produkty.
+Serwer i skrypt działały na tym samym komputerze, a baza zawierała 24 703 produkty.
 
 | Nr | Wynik testu | Średni czas | Najdłuższa odpowiedź | Ocena |
 |---|---|---|---|---|
@@ -432,7 +446,6 @@ Data wykonania: **28.11.2026**. Serwer i skrypt działały na tym samym komputer
 - Wszystkie 4 testy zakończyły się powodzeniem. Serwer nie zwrócił żadnego błędu wewnętrznego.
 - Przy równoległym dodawaniu tego samego produktu powstał dokładnie jeden rekord, więc kod kreskowy jest unikalny także pod obciążeniem.
 - Najdłuższa odpowiedź trwała 244 ms, czyli mniej niż założona 1 sekunda.
-- Pomiar wykonano na jednym komputerze (localhost). W sieci Wi-Fi czasy mogą być nieco dłuższe.
 
 ---
 
