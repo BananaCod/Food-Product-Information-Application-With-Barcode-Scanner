@@ -13,7 +13,7 @@ Aplikacja mobilna, która pokazuje informacje o produktach spożywczych na podst
 |---|---|
 | Autorzy | Jan Banaszyński, Mateusz Grzelak |
 | Przedmiot | Przetwarzanie rozproszone w zastosowaniach medycznych, 4 rok |
-| Prowadząca | mgr. inż. Antoni Górecki |
+| Prowadzący | mgr. inż. Antoni Górecki |
 | Uczelnia | Politechnika Gdańska, Wydział ETI, Katedra Inżynierii Biomedycznej (KIB) |
 
 ## Spis treści
@@ -304,6 +304,9 @@ Analiza 314 229 produktów z 17 krajów. Opisuje proste zasady kontroli jakości
 **Wymagania:** Java 21, Maven / Maven Wrapper.
 
 Przejdź do katalogu serwera i uruchom aplikację:
+
+
+Na systemie Linux:
 
 ```bash
 cd server
